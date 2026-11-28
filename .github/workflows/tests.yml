@@ -30,13 +30,16 @@ jobs:
           - { laravel: '11.0', testbench: '9.0', php: '8.3' }
           - { laravel: '11.0', testbench: '9.0', php: '8.4' }
           - { laravel: '11.0', testbench: '9.0', php: '8.5' }
+          - { laravel: '11.0', testbench: '9.0', php: '8.6' }
           - { laravel: '12.0', testbench: '10.0', php: '8.2' }
           - { laravel: '12.0', testbench: '10.0', php: '8.3' }
           - { laravel: '12.0', testbench: '10.0', php: '8.4' }
           - { laravel: '12.0', testbench: '10.0', php: '8.5' }
+          - { laravel: '12.0', testbench: '10.0', php: '8.6' }
           - { laravel: '13.0', testbench: '11.0', php: '8.3' }
           - { laravel: '13.0', testbench: '11.0', php: '8.4', coverage: true }
           - { laravel: '13.0', testbench: '11.0', php: '8.5' }
+          - { laravel: '13.0', testbench: '11.0', php: '8.6' }
           # Dependency-floor canaries. `lowest` resolves the oldest
           # dependency set composer.json permits — catching floors that
           # have silently rotted below what the code actually needs. The
