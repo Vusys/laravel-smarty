@@ -9,7 +9,7 @@ Replace Blade with [Smarty 5](https://www.smarty.net/) as the default view engin
 ## Requirements
 
 - PHP `^8.1`
-- Laravel `^10 | ^11 | ^12 | ^13`
+- Laravel `^10 | ^11 | ^12 | ^13` (on PHP 8.6, Laravel 13 only)
 - `smarty/smarty` `^5.4`
 
 ## Installation
