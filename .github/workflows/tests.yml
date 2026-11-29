@@ -37,7 +37,7 @@ jobs:
           - { laravel: '13.0', testbench: '11.0', php: '8.3' }
           - { laravel: '13.0', testbench: '11.0', php: '8.4', coverage: true }
           - { laravel: '13.0', testbench: '11.0', php: '8.5' }
-          # 8.6 is Laravel 13 only: 11 and 12 are EOL and not 8.6-clean
+          # 8.6 is Laravel 13 only: 11 is EOL, 12 gets security fixes only, and neither is 8.6-clean
           # (ArraySessionHandler lacks create_sid(), the Container calls spl_object_hash()).
           - { laravel: '13.0', testbench: '11.0', php: '8.6' }
           # Dependency-floor canaries. `lowest` resolves the oldest
