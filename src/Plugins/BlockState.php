@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Vusys\LaravelSmarty\Plugins;
 
+use Smarty\Template;
+
 /**
  * Push/pop store for block-plugin "outer value" stacks.
  *
@@ -41,6 +43,34 @@ class BlockState
     public static function hasEntries(string $name): bool
     {
         return ! empty(self::$stacks[$name]);
+    }
+
+    /**
+     * Bind $variable for the block's body, keeping the outer value for
+     * {@see unshadow()}. An unassigned outer variable is kept as null, and an
+     * assigned one as a one-item list, so that the two can be told apart.
+     */
+    public static function shadow(Template $template, string $name, string $variable, mixed $value): void
+    {
+        // Reading an unassigned variable is an error under `error_unassigned`.
+        self::push($name, $template->hasVariable($variable) ? [$template->getTemplateVars($variable)] : null);
+        $template->assign($variable, $value);
+    }
+
+    /** Put back what {@see shadow()} replaced, or unassign it if there was nothing. */
+    public static function unshadow(Template $template, string $name, string $variable): void
+    {
+        if (! self::hasEntries($name)) {
+            return;
+        }
+
+        $outer = self::pop($name);
+
+        if (is_array($outer)) {
+            $template->assign($variable, $outer[0]);
+        } else {
+            $template->clearAssign($variable);
+        }
     }
 
     public static function reset(): void

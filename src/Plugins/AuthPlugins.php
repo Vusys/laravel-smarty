@@ -22,15 +22,12 @@ class AuthPlugins
                     return '';
                 }
 
-                BlockState::push('auth.user', $template->getTemplateVars('user'));
-                $template->assign('user', $user);
+                BlockState::shadow($template, 'auth.user', 'user', $user);
 
                 return '';
             }
 
-            if (BlockState::hasEntries('auth.user')) {
-                $template->assign('user', BlockState::pop('auth.user'));
-            }
+            BlockState::unshadow($template, 'auth.user', 'user');
 
             return (string) $content;
         }, false);
