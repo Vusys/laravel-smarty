@@ -105,6 +105,29 @@ class SmartyEngineTest extends TestCase
         $this->assertContains('partials.nav', $created);
     }
 
+    public function test_remap_skips_frames_that_have_no_file(): void
+    {
+        // PHP calls the callback itself, so its frame has no file or line. It
+        // comes before the template's frame in the trace.
+        $subject = new class
+        {
+            /** @return list<never> */
+            public function run(): array
+            {
+                return array_map(static fn (int $n): never => throw new RuntimeException('boom in callback'), [1]);
+            }
+        };
+
+        try {
+            view('throws_in_callback', ['subject' => $subject])->render();
+            $this->fail('Expected a ViewException to be thrown');
+        } catch (ViewException $e) {
+            $this->assertStringEndsWith('throws_in_callback.tpl', $e->getFile());
+            $this->assertSame(3, $e->getLine());
+            $this->assertStringContainsString('boom in callback', $e->getMessage());
+        }
+    }
+
     public function test_remap_falls_back_to_entry_when_compiled_frame_lacks_source_markers(): void
     {
         // A compiled .tpl.php that wasn't produced by LineTrackingCompiler
