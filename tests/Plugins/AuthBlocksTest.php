@@ -84,7 +84,7 @@ class AuthBlocksTest extends TestCase
 
         $this->assertStringContainsString('before=(none)', $output);
         $this->assertStringContainsString('inside=1', $output);
-        // Outer $user was undefined; close restores to null, which the
+        // Outer $user was undefined; close unassigns it again, which the
         // |default modifier renders as '(none)'.
         $this->assertStringContainsString('after=(none)', $output);
     }

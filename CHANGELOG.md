@@ -4,6 +4,15 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## \[Unreleased\]
 
+## \[0.23.1\] - 2026-12-26
+
+`{auth}` and `{error}` now work with Smarty's `error_unassigned` turned on.
+
+### Fixed
+
+- **`{auth}` and `{error}` no longer fail under `error_unassigned` when there is no outer `$user` or `$message`** (#74). Both blocks read the outer variable so that they can restore it on close. With `error_unassigned` on, that read raised "Undefined variable", which Laravel turns into an exception. They now check that the variable exists first.
+- **The variable is unassigned again after the block** if it was unassigned before. It was left as `null`, so a later `{$user}` or `{$message}` did not fail under `error_unassigned`.
+
 ## \[0.23.0\] - 2026-11-17
 
 An `Htmlable` now prints as HTML, so `{$paginator->links()}` and custom modifiers that return HTML render correctly under the default auto-escaping. Clear compiled templates after upgrading.

@@ -66,15 +66,12 @@ class FormPlugins
                     return '';
                 }
 
-                BlockState::push('error.message', $template->getTemplateVars('message'));
-                $template->assign('message', $bag->first($field));
+                BlockState::shadow($template, 'error.message', 'message', $bag->first($field));
 
                 return '';
             }
 
-            if (BlockState::hasEntries('error.message')) {
-                $template->assign('message', BlockState::pop('error.message'));
-            }
+            BlockState::unshadow($template, 'error.message', 'message');
 
             return (string) $content;
         }, false);
