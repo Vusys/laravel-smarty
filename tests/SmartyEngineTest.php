@@ -114,7 +114,10 @@ class SmartyEngineTest extends TestCase
             /** @return list<never> */
             public function run(): array
             {
-                return array_map(static fn (int $n): never => throw new RuntimeException('boom in callback'), [1]);
+                // Not an arrow function: PHP 8.1 rejects `never` on those.
+                return array_map(static function (int $n): never {
+                    throw new RuntimeException('boom in callback');
+                }, [1]);
             }
         };
 
