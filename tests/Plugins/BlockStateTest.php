@@ -7,6 +7,7 @@ namespace Vusys\LaravelSmarty\Tests\Plugins;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\MessageBag;
 use Illuminate\Support\ViewErrorBag;
+use Smarty\Smarty;
 use Throwable;
 use Vusys\LaravelSmarty\Plugins\BlockState;
 use Vusys\LaravelSmarty\Tests\TestCase;
@@ -42,6 +43,19 @@ class BlockStateTest extends TestCase
 
         $this->assertSame('top', BlockState::pop('layer'));
         $this->assertSame('bottom', BlockState::pop('layer'));
+    }
+
+    public function test_unshadow_without_a_frame_leaves_the_variable_alone(): void
+    {
+        // Rendering another view inside the body resets the stack, so the
+        // close phase can find nothing to restore.
+        $template = (new Smarty)->createTemplate('string:irrelevant');
+        BlockState::shadow($template, 'layer', 'user', 'inner');
+        BlockState::reset();
+
+        BlockState::unshadow($template, 'layer', 'user');
+
+        $this->assertSame('inner', $template->getTemplateVars('user'));
     }
 
     public function test_render_resets_block_state_after_clean_render(): void
